@@ -1,10 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dead Pixel Crew</title>
-<style>html,body{margin:0;height:100%;background:#000;color:#cfe;font:16px/1.5 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}</style>
-</head><body><p>Dead Pixel Crew's Vectrex player is offline.</p>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>DPC Arcade</title>
+<style>html,body{margin:0;height:100%;background:#000;color:#fafafa;font:16px/1.5 system-ui,sans-serif}body{display:grid;place-items:center;text-align:center}a{color:#66cae3}</style>
+</head><body><p>These games have moved to the <a id="a" href="https://arcade.deadpixelcrew.com/">DPC Arcade</a>.</p>
 <script>
-// (2026-12-12: the public player was taken down) remove the old offline copy from returning visitors
-if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
-if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
-</script></body></html>
+var to = 'https://arcade.deadpixelcrew.com/';
+var id = location.hash.slice(1).split('/')[0].toLowerCase();
+if (["arcane", "deep-glacier", "vix", "xeno-bout", "beatrex", "card-shark", "vec-golf", "vec-bowl", "vec-tennis", "vec-barstool", "vec-football", "vec-games", "redline", "vec-ball", "cryptic", "dpc-intro"].indexOf(id) >= 0) to += 'vectrex/' + id;
+document.getElementById('a').href = to;
+location.replace(to);
+</script>
+</body></html>
